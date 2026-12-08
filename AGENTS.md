@@ -97,3 +97,13 @@ Ce fichier définit les règles d'ingénierie impératives pour tous les agents 
   - `uv run ruff check .`
 - **Workflow Git** : travailler sur des branches dédiées par fonctionnalité (`feat/<sujet>`, `fix/<sujet>`, `docs/<sujet>`). Ne jamais pousser de développements directement sur `main` sans instruction explicite.
 - **Cohérence multi-agents** : ne pas modifier `CLAUDE.md` (qui doit rester exactement `@AGENTS.md`) ; maintenir `AGENTS.md` sous la limite de 10 Ko.
+
+---
+
+## 8. Pédagogie & double explication (informatique + juridique)
+
+L'utilisateur réalise l'un de ses premiers projets de développement logiciel. Pour chaque action technique significative (architecture, Git, outils, fichiers créés, code, tests), tout agent IA doit expliquer clairement et simplement sur **deux plans complémentaires** :
+
+1. **Plan informatique (pédagogique)** : ce qui est créé ou modifié, à quoi sert chaque outil/fichier/concept (ex. branche Git, `.gitignore`, `pyproject.toml`, `uv`, `pytest`, `ruff`, Pydantic, CI) et pourquoi ce choix est fait, en évitant le jargon non expliqué.
+2. **Plan juridique & contractuel (métier DSP)** : à quel besoin concret d'audit DSP cela correspond, quels éléments contractuels, financiers ou réglementaires sont manipulés ou protégés (ex. convention de DSP, CEP/CAR, inventaire des biens de retour/reprise/propres, annexe sociale L. 1224-1, seuils d'avenants 10 % / 50 %, confidentialité client, traçabilité des citations).
+
