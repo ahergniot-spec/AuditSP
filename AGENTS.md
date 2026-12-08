@@ -59,7 +59,7 @@ Ce fichier définit les règles d'ingénierie impératives pour tous les agents 
 ## 4. Routage des modèles & stratégie RAG
 
 ### Routage LLM dans le produit
-- **Modèle rapide / économique** : extraction structurée vers des schémas JSON (validés par Pydantic), classification légère et *Query Rewriting* vers le RAG.
+- **Modèle rapide / économique (le plus léger adapté)** : extraction structurée vers des schémas JSON (validés par Pydantic), classification légère, *Query Rewriting* vers le RAG et explications/synthèses brèves non complexes.
 - **Modèle de raisonnement avancé** : réservé exclusivement à l'analyse juridique et fiscale complexe (qualification des risques, articulation contractuelle, risque de modification substantielle, synthèse Go/No-Go).
 
 ### Règle stricte d'interrogation du RAG Droit & Fiscalité
@@ -97,3 +97,15 @@ Ce fichier définit les règles d'ingénierie impératives pour tous les agents 
   - `uv run ruff check .`
 - **Workflow Git** : travailler sur des branches dédiées par fonctionnalité (`feat/<sujet>`, `fix/<sujet>`, `docs/<sujet>`). Ne jamais pousser de développements directement sur `main` sans instruction explicite.
 - **Cohérence multi-agents** : ne pas modifier `CLAUDE.md` (qui doit rester exactement `@AGENTS.md`) ; maintenir `AGENTS.md` sous la limite de 10 Ko.
+
+---
+
+## 8. Pédagogie ciblée (brève et pertinente)
+
+L'utilisateur débute en développement logiciel. Les consignes ci-dessous doivent rester **brèves** (2 à 3 phrases max par point) et être formulées simplement :
+
+- **Technique (informatique)** : n'expliquer que les notions **nouvelles ou non triviales** introduites par la tâche. **Ne jamais réexpliquer** les concepts simples ou déjà connus (branche Git, commit, dossier, fichier vide, etc.).
+- **Juridique & DSP** : ne faire le lien avec le droit des DSP ou les pièces contractuelles **que lorsque c'est pertinent et directement lié** à une mécanique technique (calcul, règle métier, protection de données, parsing, traçabilité). Ne jamais ajouter de parallèle juridique artificiel sur de la plomberie pure.
+- **Routage** : pour toute sous-tâche dédiée à la vulgarisation ou aux explications brèves, utiliser le **modèle le plus léger/économique** disponible.
+
+

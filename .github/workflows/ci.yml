@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  quality:
+    name: Lint (ruff) & Tests (pytest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Installer Python et les dependances
+        run: uv sync --locked
+
+      - name: Verifier la qualite du code (ruff)
+        run: uv run ruff check .
+
+      - name: Executer la suite de tests (pytest)
+        run: uv run pytest

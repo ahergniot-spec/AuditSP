@@ -1,0 +1,35 @@
+# Donnees clients et documents locaux de travail (NE JAMAIS COMMITER)
+# Protege les PDF de conventions DSP, CEP Excel, RAD et annexes sociales L. 1224-1
+data/
+
+# Secrets et variables d'environnement locales (NE JAMAIS COMMITER)
+.env
+.env.*
+!.env.example
+
+# Environnement virtuel Python gere par uv
+.venv/
+
+# Fichiers temporaires et caches Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Caches d'outils de qualite et de tests
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Artefacts de build / packaging
+build/
+dist/
+*.egg-info/
+
+# Fichiers systeme / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
