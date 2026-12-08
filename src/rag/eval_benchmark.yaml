@@ -1,0 +1,151 @@
+version: "1.0"
+description: >-
+  Batterie de 20 questions juridiques et fiscales de reference (AuditSP)
+  couvrant les 5 blocs du socle RAG V1.1 : CCP Concessions & L. 6, CGCT
+  DSP/CCSPL/SPIC/FCTVA, C. trav. L. 1224-1, CG3P, CGI, BOFiP fiscalite DSP
+  et grands arrets CE/CJUE.
+
+cases:
+  # --- Bloc 1 : CCP Concessions & Principes generaux ---
+  - case_id: EVAL-01
+    category: concessions_ccp
+    query_text: "L. 1121-1 definition contrat de concession transfert risque d'exploitation"
+    themes: [concession_definition]
+    expected_any_citation: ["Art. L. 1121-1 CCP"]
+    top_k: 3
+
+  - case_id: EVAL-02
+    category: concessions_ccp
+    query_text: "evenement exterieur imprevisible bouleversement temporaire equilibre contrat"
+    themes: [imprevision]
+    expected_any_citation: ["Art. L. 6 CCP"]
+    top_k: 3
+
+  - case_id: EVAL-03
+    category: concessions_ccp
+    query_text: "duree contrat de concession amortissement investissements L. 3114-7"
+    themes: [duree]
+    expected_any_citation: ["Art. L. 3114-7 CCP", "Art. R. 3114-2 CCP"]
+    top_k: 3
+
+  - case_id: EVAL-04
+    category: concessions_ccp
+    query_text: "biens de retour gratuits fin de concession propriete personne publique L. 3132-4"
+    themes: [biens]
+    expected_any_citation: ["Art. L. 3132-4 CCP", "Art. L. 3132-5 CCP"]
+    top_k: 3
+
+  - case_id: EVAL-05
+    category: avenants
+    query_text: "modification faible montant seuil 10 % contrat de concession R. 3135-8"
+    themes: [avenant]
+    expected_any_citation: ["Art. R. 3135-8 CCP"]
+    top_k: 3
+
+  - case_id: EVAL-06
+    category: avenants
+    query_text: "plafond 50 % modification circonstances imprevues travaux supplementaires R. 3135-3 R. 3135-5"
+    themes: [avenant]
+    expected_any_citation: ["Art. R. 3135-3 CCP", "Art. R. 3135-5 CCP"]
+    top_k: 3
+
+  - case_id: EVAL-07
+    category: concessions_ccp
+    query_text: "rapport annuel concessionnaire compte rendu financier L. 3131-5 R. 3131-2"
+    themes: [rad_car]
+    expected_any_citation: ["Art. L. 3131-5 CCP", "Art. R. 3131-2 CCP"]
+    top_k: 3
+
+  # --- Bloc 2 : CGCT DSP locales, CCSPL, SPIC & FCTVA ---
+  - case_id: EVAL-08
+    category: cgct_dsp
+    query_text: "avenant augmentation montant global superieure 5 % avis commission delegation"
+    themes: [avenant, passation]
+    expected_any_citation: ["Art. L. 1411-6 CGCT"]
+    top_k: 3
+
+  - case_id: EVAL-09
+    category: cgct_dsp
+    query_text: "L. 1413-1 commission consultative services publics locaux CCSPL avis projet DSP"
+    themes: [passation]
+    expected_any_citation: ["Art. L. 1413-1 CGCT"]
+    top_k: 3
+
+  - case_id: EVAL-10
+    category: subventions_spic
+    query_text: "L. 2224-2 interdiction subvention budget propre commune service public industriel commercial SPIC"
+    themes: [subvention]
+    expected_any_citation: ["Art. L. 2224-2 CGCT"]
+    top_k: 3
+
+  - case_id: EVAL-11
+    category: fctva
+    query_text: "L. 1615-1 fonds de compensation pour la TVA FCTVA depenses investissement"
+    themes: [fctva]
+    expected_any_citation: ["Art. L. 1615-1 CGCT"]
+    top_k: 3
+
+  # --- Bloc 3 : Social & Domaine public ---
+  - case_id: EVAL-12
+    category: social_domaine
+    query_text: "L. 1224-1 transfert contrat de travail modification situation juridique employeur"
+    themes: [personnel_l1224_1]
+    expected_any_citation: ["Art. L. 1224-1 CODE_TRAVAIL"]
+    top_k: 3
+
+  - case_id: EVAL-13
+    category: social_domaine
+    query_text: "L. 2125-1 occupation utilisation domaine public paiement redevance"
+    themes: [domaine_public]
+    expected_any_citation: ["Art. L. 2125-1 CG3P"]
+    top_k: 3
+
+  # --- Bloc 4 : Fiscalite DSP (BOFiP & CGI) ---
+  - case_id: EVAL-14
+    category: fiscalite_bofip
+    query_text: "subvention forfaitaire equilibre lien direct prix hors champ TVA"
+    source_types: [bofip]
+    expected_any_citation: ["BOI-TVA-BASE-10-10-50"]
+    top_k: 3
+
+  - case_id: EVAL-15
+    category: fiscalite_bofip
+    query_text: "BOI-TVA-DED-20-10-20 coefficient de taxation prorata deduction TVA subvention"
+    source_types: [bofip]
+    expected_any_citation: ["BOI-TVA-DED-20-10-20"]
+    top_k: 3
+
+  - case_id: EVAL-16
+    category: fiscalite_bofip
+    query_text: "amortissement caducite entreprise concessionnaire remise sans indemnite"
+    source_types: [bofip]
+    expected_any_citation: ["BOI-BIC-AMT-20-40-40"]
+    top_k: 3
+
+  - case_id: EVAL-17
+    category: fiscalite_bofip
+    query_text: "provision renouvellement immobilisations entreprise concessionnaire deductible"
+    source_types: [bofip]
+    expected_any_citation: ["BOI-BIC-PROV-30-30-20-10", "BOI-BIC-PROV-30-30-20-20"]
+    top_k: 3
+
+  - case_id: EVAL-18
+    category: fiscalite_bofip
+    query_text: "42 septies subvention equipement etalement amortissement immobilisation"
+    expected_any_citation: ["Art. 42 septies CGI", "BOI-BIC-PDSTK-10-30-10-20"]
+    top_k: 3
+
+  # --- Bloc 5 : Jurisprudence structurante CE & CJUE ---
+  - case_id: EVAL-19
+    category: jurisprudence
+    query_text: "biens retour valeur nette comptable non amortie resiliation anticipee"
+    source_types: [jurisprudence]
+    expected_any_citation: ["342788", "Commune de Douai"]
+    top_k: 3
+
+  - case_id: EVAL-20
+    category: jurisprudence
+    query_text: "Office des produits wallons C-184/00 subvention directement liee au prix TVA"
+    source_types: [jurisprudence]
+    expected_any_citation: ["C-184/00", "Office des produits wallons"]
+    top_k: 3

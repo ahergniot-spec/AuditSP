@@ -137,6 +137,8 @@ class JurisprudenceScopeEntry(BaseModel):
     court: str = Field(..., min_length=1)
     decision_date: date
     case_number: str = Field(..., min_length=1)
+    legifrance_id: str | None = None
+    canonical_url: str | None = None
     themes: list[LegalTheme] = Field(default_factory=list)
     principle_summary: str = Field(..., min_length=1)
 

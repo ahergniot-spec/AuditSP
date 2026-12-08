@@ -209,6 +209,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 1996-04-15
     case_number: "168325"
+    legifrance_id: "CETATEXT000007917184"
     themes:
       - concession_definition
       - subvention
@@ -221,6 +222,7 @@ jurisprudence:
     court: "Cour de justice de l'Union europeenne"
     decision_date: 2001-11-22
     case_number: "C-184/00"
+    canonical_url: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:62000CJ0184"
     themes:
       - subvention
       - tva
@@ -232,6 +234,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 2009-04-08
     case_number: "271737"
+    legifrance_id: "CETATEXT000021345371"
     themes:
       - duree
       - equilibre_financier
@@ -242,6 +245,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 2009-12-28
     case_number: "304802"
+    legifrance_id: "CETATEXT000022203485"
     themes:
       - resiliation
       - equilibre_financier
@@ -252,6 +256,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 2011-03-21
     case_number: "304806"
+    legifrance_id: "CETATEXT000023762803"
     themes:
       - resiliation
     principle_summary: >-
@@ -261,6 +266,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 2011-05-04
     case_number: "334280"
+    legifrance_id: "CETATEXT000023958635"
     themes:
       - resiliation
       - equilibre_financier
@@ -271,6 +277,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 2012-12-21
     case_number: "342788"
+    legifrance_id: "CETATEXT000026810748"
     themes:
       - biens
       - resiliation
@@ -283,6 +290,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 2018-03-09
     case_number: "409972"
+    legifrance_id: "CETATEXT000036694120"
     themes:
       - avenant
       - equilibre_financier
@@ -293,6 +301,7 @@ jurisprudence:
     court: "Conseil d'Etat"
     decision_date: 2019-10-21
     case_number: "419996"
+    legifrance_id: "CETATEXT000039258834"
     themes:
       - avenant
       - equilibre_financier

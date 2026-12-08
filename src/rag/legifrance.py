@@ -355,6 +355,45 @@ class LegifranceClient:
         """Recupere un article unitaire par son identifiant LEGIARTI (filet MCP)."""
         return self._post_json("consult/getArticle", {"id": article_id})
 
+    def search_cetat_by_case_number(self, case_number: str) -> str | None:
+        """Recherche un identifiant CETATEXT dans le fond CETAT a partir du numero d'arret."""
+        payload = self._post_json(
+            "search",
+            {
+                "fond": "CETAT",
+                "recherche": {
+                    "champs": [
+                        {
+                            "typeChamp": "NUM_DEC",
+                            "criteres": [
+                                {
+                                    "typeRecherche": "EXACTE",
+                                    "valeur": case_number.strip(),
+                                    "operateur": "ET",
+                                }
+                            ],
+                            "operateur": "ET",
+                        }
+                    ],
+                    "pageNumber": 1,
+                    "pageSize": 3,
+                    "operateur": "ET",
+                    "sort": "PERTINENCE",
+                    "typePagination": "DEFAUT",
+                },
+            },
+        )
+        results = payload.get("results") or []
+        for item in results:
+            titles = item.get("titles") or []
+            if titles and isinstance(titles[0], dict) and titles[0].get("id"):
+                return str(titles[0]["id"])
+        return None
+
+    def fetch_juri_by_id(self, cetat_id: str) -> dict[str, Any]:
+        """Recupere le texte integral et les sommaires d'un arret CE/CAA via /consult/juri."""
+        return self._post_json("consult/juri", {"textId": cetat_id})
+
 
 class IngestionReport(BaseModel):
     """Compte-rendu chiffre d'une ingestion dans le socle RAG."""
