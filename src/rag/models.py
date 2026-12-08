@@ -29,8 +29,10 @@ class LegalTheme(StrEnum):
     RAD_CAR = "rad_car"
     AVENANT = "avenant"
     RESILIATION = "resiliation"
+    IMPREVISION = "imprevision"
     PERSONNEL_L1224_1 = "personnel_l1224_1"
     DOMAINE_PUBLIC = "domaine_public"
+    FCTVA = "fctva"
 
 
 class LegalDocument(BaseModel):
@@ -99,6 +101,14 @@ class CodeSectionTarget(BaseModel):
     themes: list[LegalTheme] = Field(default_factory=list)
 
 
+class CodeArticleTarget(BaseModel):
+    """Article unitaire cible d'un code Legifrance (ex. CGI sans ingerer tout le code)."""
+
+    article_id: str = Field(..., min_length=1)
+    label: str = Field(..., min_length=1)
+    themes: list[LegalTheme] = Field(default_factory=list)
+
+
 class CodeScopeEntry(BaseModel):
     """Declaration d'un code officiel dans le manifeste du perimetre V1."""
 
@@ -106,6 +116,7 @@ class CodeScopeEntry(BaseModel):
     name: str = Field(..., min_length=1)
     legifrance_text_id: str = Field(..., min_length=1)
     sections: list[CodeSectionTarget] = Field(default_factory=list)
+    articles: list[CodeArticleTarget] = Field(default_factory=list)
     article_numbers: list[str] = Field(default_factory=list)
     default_themes: list[LegalTheme] = Field(default_factory=list)
 
