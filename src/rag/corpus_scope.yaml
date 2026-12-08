@@ -1,8 +1,11 @@
-version: "1.0"
+version: "1.1"
 description: >-
-  Perimetre declaratif V1 du socle RAG Droit & Fiscalite (AuditSP).
-  Couvre les 5 blocs coeur DSP sans bruit (hors marches publics Partie II CCP),
-  complete a la demande par le connecteur MCP Legifrance (PISTE).
+  Perimetre declaratif V1.1 du socle RAG Droit & Fiscalite (AuditSP), revise apres
+  checkup theorique : ajoute le Titre preliminaire CCP (art. L. 6 imprevision /
+  resiliation IG), la CCSPL et le FCTVA (CGCT), les 5 articles cles du CGI,
+  les 12 fiches BOFiP verifiees (TVA subventions/personnes publiques/prorata,
+  amortissements de caducite, provisions renouvellement, art. 42 septies, TFPB)
+  et la jurisprudence structurante CE/CJUE.
 
 codes:
   - code_key: ccp
@@ -11,6 +14,12 @@ codes:
     default_themes:
       - concession_definition
     sections:
+      - section_cid: LEGISCTA000037703230
+        label: "Partie legislative - Titre preliminaire (L. 1 a L. 6 : principes, imprevision, resiliation IG)"
+        themes:
+          - imprevision
+          - resiliation
+          - equilibre_financier
       - section_cid: LEGISCTA000037703278
         label: "Partie legislative - Titre II : Contrats de concession (definitions & risque d'exploitation)"
         themes:
@@ -53,11 +62,21 @@ codes:
         themes:
           - passation
           - rad_car
+      - section_cid: LEGISCTA000006164878
+        label: "Partie legislative - Chapitre III : CCSPL (L. 1413-1 avis obligatoire avant DSP)"
+        themes:
+          - passation
       - section_cid: LEGISCTA000006180987
         label: "Partie legislative - SPIC : Dispositions generales (L. 2224-1, L. 2224-2 subventions)"
         themes:
           - subvention
           - equilibre_financier
+      - section_cid: LEGISCTA000006164504
+        label: "Partie legislative - FCTVA (L. 1615-1 et s. : eligibilite des biens mis en DSP)"
+        themes:
+          - fctva
+          - tva
+          - biens
 
   - code_key: code_travail
     name: Code du travail
@@ -82,52 +101,133 @@ codes:
           - domaine_public
           - equilibre_financier
 
+  - code_key: cgi
+    name: Code general des impots
+    legifrance_text_id: LEGITEXT000006069577
+    default_themes:
+      - tva
+    articles:
+      - article_id: LEGIARTI000006309298
+        label: "TVA - Personnes morales de droit public et distorsions de concurrence (art. 256 B)"
+        themes:
+          - tva
+      - article_id: LEGIARTI000044983835
+        label: "TVA - Base d'imposition et subventions directement liees au prix (art. 266)"
+        themes:
+          - tva
+          - subvention
+      - article_id: LEGIARTI000051213250
+        label: "IS/BIC - Charges deductibles, amortissements et provisions (art. 39)"
+        themes:
+          - amortissement_provision
+      - article_id: LEGIARTI000046868472
+        label: "IS/BIC - Etalement fiscal des subventions d'equipement (art. 42 septies)"
+        themes:
+          - subvention
+          - amortissement_provision
+      - article_id: LEGIARTI000048835797
+        label: "Fiscalite locale - Exoneration TFPB des proprietes publiques non productives de revenus (art. 1382)"
+        themes:
+          - fiscalite_locale
+          - biens
+
 bofip:
-  - bofip_id: BOI-TVA-BASE-10-10-10
-    title: "TVA - Base d'imposition - Subventions directement liees au prix vs subventions d'equilibre"
+  - bofip_id: BOI-TVA-BASE-10-10-50
+    title: "TVA - Base d'imposition - Subventions et indemnites (complement de prix vs subvention d'equilibre)"
     themes:
       - subvention
       - tva
-    notes: "Distinction cle entre complement de prix taxable (art. 266 CGI) et subvention forfaitaire hors champ."
-  - bofip_id: BOI-TVA-DED-20-10
-    title: "TVA - Droits a deduction - Coefficient de deduction et secteurs distincts d'activite"
+    notes: "Fiche pivot TVA : distinction subvention contrepartie/complement de prix taxable vs subvention hors champ + indemnites (MAJ 11/12/2024)."
+  - bofip_id: BOI-TVA-CHAMP-10-20-10-10
+    title: "TVA - Operations realisees par les personnes morales de droit public - Principes generaux (art. 256 B)"
+    themes:
+      - tva
+    notes: "Conditions d'assujettissement TVA des personnes publiques et notion de distorsion de concurrence."
+  - bofip_id: BOI-TVA-CHAMP-10-20-10-20
+    title: "TVA - Personnes morales de droit public - Regles applicables a certains organismes"
+    themes:
+      - tva
+    notes: "Application TVA aux etablissements publics, regies et exploitants de SPIC."
+  - bofip_id: BOI-TVA-CHAMP-10-20-10-30
+    title: "TVA - Personnes morales de droit public - Activites des collectivites territoriales (eau, transports, dechets)"
+    themes:
+      - tva
+    notes: "Regime TVA par secteur DSP des collectivites locales."
+  - bofip_id: BOI-TVA-DED-20-10-20
+    title: "TVA - Droits a deduction - Coefficient de taxation (prorata et subventions)"
     themes:
       - tva
       - subvention
-    notes: "Impact des recettes hors champ TVA sur la recuperation de la TVA des investissements."
-  - bofip_id: BOI-BIC-AMT-20-40-50
-    title: "BIC - Amortissements - Biens mis en concession et amortissements de caducite"
+    notes: "Impact des subventions hors champ et recettes non taxables sur le prorata de deduction TVA (MAJ 09/10/2024)."
+  - bofip_id: BOI-BIC-AMT-20-40-40
+    title: "BIC - Amortissements - Regimes particuliers - Amortissements financiers et entreprises concessionnaires (caducite)"
     themes:
       - amortissement_provision
       - biens
-    notes: "Regime fiscal des amortissements de caducite sur biens de retour remis gratuitement en fin de DSP."
-  - bofip_id: BOI-BIC-PROV-30-30-10
-    title: "BIC - Provisions - Provisions pour renouvellement des immobilisations en concession"
+    notes: "Regime fiscal des amortissements de caducite sur biens de retour remis sans indemnite en fin de DSP."
+  - bofip_id: BOI-BIC-PROV-30-30-20-10
+    title: "BIC - Provisions pour renouvellement des immobilisations en concession - Champ d'application et conditions"
     themes:
       - amortissement_provision
       - biens
       - rad_car
-    notes: "Conditions de deductibilite fiscale des provisions de renouvellement."
-  - bofip_id: BOI-BIC-PDG-10-20-10-20
+    notes: "Conditions de fond pour deduire fiscalement les provisions de renouvellement des biens concedes."
+  - bofip_id: BOI-BIC-PROV-30-30-20-20
+    title: "BIC - Provisions pour renouvellement des immobilisations en concession - Modalites de deduction et sort"
+    themes:
+      - amortissement_provision
+      - biens
+      - rad_car
+    notes: "Calcul progressif et reprise fiscale des provisions pour renouvellement en fin de contrat."
+  - bofip_id: BOI-BIC-PDSTK-10-30-10-10
+    title: "BIC - Produits et stocks - Subventions soumises au regime de droit commun (exploitation / equilibre)"
+    themes:
+      - subvention
+      - equilibre_financier
+    notes: "Imposition immediate a l'IS des subventions d'exploitation et d'equilibre."
+  - bofip_id: BOI-BIC-PDSTK-10-30-10-20
     title: "BIC - Produits et stocks - Subventions d'equipement (art. 42 septies CGI)"
     themes:
       - subvention
       - amortissement_provision
-    notes: "Etalement fiscal des subventions d'equipement finançant des immobilisations amortissables."
+    notes: "Etalement fiscal des subventions d'equipement finançant des immobilisations amortissables (MAJ 28/06/2023)."
+  - bofip_id: BOI-IF-TFB-10-50-10-20
+    title: "TFPB - Exonerations permanentes - Proprietes publiques affectees a un service public"
+    themes:
+      - fiscalite_locale
+      - biens
+    notes: "Condition d'affectation a un service public pour l'exoneration de taxe fonciere."
+  - bofip_id: BOI-IF-TFB-10-50-10-30
+    title: "TFPB - Exonerations permanentes - Proprietes publiques - Absence de revenus (SPIC concedes)"
+    themes:
+      - fiscalite_locale
+      - biens
+    notes: "Assujettissement a la TFPB des ouvrages publics concedes des lors que le service est productif de revenus."
 
 jurisprudence:
-  - case_name: "CE Ass., Commune de Douai"
+  - case_name: "CE, Prefet des Bouches-du-Rhone c/ Commune de Lambesc"
     court: "Conseil d'Etat"
-    decision_date: 2012-12-21
-    case_number: "342788"
+    decision_date: 1996-04-15
+    case_number: "168325"
     themes:
-      - biens
-      - resiliation
-      - amortissement_provision
+      - concession_definition
+      - subvention
+      - equilibre_financier
     principle_summary: >-
-      Les biens necessaires au fonctionnement du service public sont des biens de retour
-      appartenant ab initio a la personne publique ; leur valeur nette comptable non amortie
-      est indemnisee en cas de resiliation anticipee.
+      Une DSP suppose une remuneration substantiellement assuree par les resultats
+      de l'exploitation ; a defaut (remuneration forfaitaire/garantie), le contrat
+      est requalifie en marche public.
+  - case_name: "CJCE, Office des produits wallons ASBL"
+    court: "Cour de justice de l'Union europeenne"
+    decision_date: 2001-11-22
+    case_number: "C-184/00"
+    themes:
+      - subvention
+      - tva
+    principle_summary: >-
+      Definition des 3 criteres cumulatifs de la subvention directement liee au prix
+      imposable a la TVA (versee a l'operateur, contrepartie d'une operation determinee,
+      permettant a l'usager de payer un prix inferieur).
   - case_name: "CE, Commune d'Olivet"
     court: "Conseil d'Etat"
     decision_date: 2009-04-08
@@ -148,6 +248,15 @@ jurisprudence:
     principle_summary: >-
       Exigence de loyaute des relations contractuelles et conditions dans lesquelles une
       irregularite permet d'ecarter le contrat ou d'en prononcer la resolution.
+  - case_name: "CE Sect., Commune de Beziers (Beziers II)"
+    court: "Conseil d'Etat"
+    decision_date: 2011-03-21
+    case_number: "304806"
+    themes:
+      - resiliation
+    principle_summary: >-
+      Recours de plein contentieux en reprise des relations contractuelles ouvert au
+      cocontractant contre une mesure de resiliation.
   - case_name: "CE, CCI de Nimes, Uzes, Bagnols, Ales et Le Vigan"
     court: "Conseil d'Etat"
     decision_date: 2011-05-04
@@ -158,6 +267,28 @@ jurisprudence:
     principle_summary: >-
       Encadrement contractuel de l'indemnite de resiliation pour motif d'interet general
       (interdiction d'une indemnite manifestement disproportionnee au prejudice subi).
+  - case_name: "CE Ass., Commune de Douai"
+    court: "Conseil d'Etat"
+    decision_date: 2012-12-21
+    case_number: "342788"
+    themes:
+      - biens
+      - resiliation
+      - amortissement_provision
+    principle_summary: >-
+      Les biens necessaires au fonctionnement du service public sont des biens de retour
+      appartenant ab initio a la personne publique ; leur valeur nette comptable non amortie
+      est indemnisee en cas de resiliation anticipee.
+  - case_name: "CE, Compagnie des parcs et passeurs du Mont-Saint-Michel"
+    court: "Conseil d'Etat"
+    decision_date: 2018-03-09
+    case_number: "409972"
+    themes:
+      - avenant
+      - equilibre_financier
+    principle_summary: >-
+      Controle du juge sur la legalite d'un avenant tarifaire modifiant substantiellement
+      l'economie generale d'une delegation de service public.
   - case_name: "CE, Societe Alliance"
     court: "Conseil d'Etat"
     decision_date: 2019-10-21

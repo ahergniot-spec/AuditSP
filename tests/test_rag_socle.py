@@ -28,12 +28,13 @@ from src.rag.scope import load_corpus_scope
 
 
 def test_load_corpus_scope_manifest_v1() -> None:
-    """Verifie que le manifeste YAML V1 est valide et couvre les 5 blocs metier."""
+    """Verifie que le manifeste YAML V1.1 est valide et couvre les 5 blocs metier."""
     scope = load_corpus_scope()
-    assert scope.version == "1.0"
+    assert scope.version == "1.1"
     code_keys = {c.code_key for c in scope.codes}
-    assert {"ccp", "cgct", "code_travail", "cg3p"}.issubset(code_keys)
-    assert any(b.bofip_id == "BOI-TVA-BASE-10-10-10" for b in scope.bofip)
+    assert {"ccp", "cgct", "code_travail", "cg3p", "cgi"}.issubset(code_keys)
+    assert any(b.bofip_id == "BOI-TVA-BASE-10-10-50" for b in scope.bofip)
+    assert any(b.bofip_id == "BOI-BIC-AMT-20-40-40" for b in scope.bofip)
     assert any("Douai" in j.case_name for j in scope.jurisprudence)
 
 

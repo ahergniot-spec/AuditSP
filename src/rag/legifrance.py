@@ -362,8 +362,78 @@ class IngestionReport(BaseModel):
     as_of_date: date
     codes_processed: list[str] = Field(default_factory=list)
     sections_processed: int = 0
+    articles_processed: int = 0
     documents_ingested: int = 0
     chunks_ingested: int = 0
+
+
+def parse_single_article_payload(
+    payload: dict[str, Any],
+    *,
+    code_entry: CodeScopeEntry,
+    article_label: str,
+    article_themes: Sequence[LegalTheme],
+) -> tuple[list[LegalDocument], list[LegalChunk]]:
+    """Convertit la reponse /consult/getArticle en document parent et chunk enfant."""
+    art = payload.get("article")
+    if not isinstance(art, dict):
+        return [], []
+    if art.get("etat") and art.get("etat") != "VIGUEUR":
+        return [], []
+
+    raw_html = str(art.get("texteHtml") or "")
+    plain_text = (
+        html_to_plain_text(raw_html)
+        if raw_html.strip()
+        else str(art.get("texte") or "").strip()
+    )
+    if not plain_text:
+        return [], []
+
+    art_id = str(art.get("id") or art.get("cid"))
+    raw_num = str(art.get("num") or "").strip()
+    formatted_num = format_article_number(raw_num) if raw_num else None
+    short_code = code_entry.code_key.upper()
+    citation_label = (
+        f"Art. {formatted_num} {short_code}"
+        if formatted_num
+        else f"{short_code} ({art_id})"
+    )
+    eff_from = _millis_to_date(art.get("dateDebut"))
+    eff_to = _millis_to_date(art.get("dateFin"))
+    themes = list(article_themes) or list(code_entry.default_themes)
+    canonical_url = f"https://www.legifrance.gouv.fr/codes/article_lc/{art_id}"
+    doc_id = f"{code_entry.legifrance_text_id}:{art_id}"
+
+    doc = LegalDocument(
+        doc_id=doc_id,
+        source_type=SourceType.CODE,
+        source_name=code_entry.name,
+        code_id=code_entry.legifrance_text_id,
+        title=f"{citation_label} - {article_label}",
+        breadcrumb=[code_entry.name, article_label],
+        full_text=f"{citation_label}\n{plain_text}",
+        themes=themes,
+        effective_from=eff_from,
+        effective_to=eff_to,
+        canonical_url=canonical_url,
+    )
+    chunk = LegalChunk(
+        chunk_id=art_id,
+        parent_doc_id=doc_id,
+        source_type=SourceType.CODE,
+        source_name=code_entry.name,
+        citation_label=citation_label,
+        article_number=formatted_num,
+        text=plain_text,
+        cross_references=extract_cross_references(plain_text, formatted_num),
+        themes=themes,
+        effective_from=eff_from,
+        effective_to=eff_to,
+        status=str(art.get("etat") or "VIGUEUR"),
+        canonical_url=canonical_url,
+    )
+    return [doc], [chunk]
 
 
 def ingest_code_scope(
@@ -374,7 +444,7 @@ def ingest_code_scope(
     as_of: date | None = None,
     code_keys: Sequence[str] | None = None,
 ) -> IngestionReport:
-    """Ingere les sections de codes declarees dans le manifeste vers le repository."""
+    """Ingere les sections et articles unitaires declares dans le manifeste."""
     target_date = as_of or date.today()
     allowed_keys = {key.lower() for key in code_keys} if code_keys else None
     report = IngestionReport(as_of_date=target_date)
@@ -400,4 +470,18 @@ def ingest_code_scope(
             report.documents_ingested += len(docs)
             report.chunks_ingested += len(chunks)
 
+        for article_target in code_entry.articles:
+            payload = client.fetch_article_by_id(article_target.article_id)
+            docs, chunks = parse_single_article_payload(
+                payload,
+                code_entry=code_entry,
+                article_label=article_target.label,
+                article_themes=article_target.themes,
+            )
+            repository.upsert_batch(docs, chunks)
+            report.articles_processed += 1
+            report.documents_ingested += len(docs)
+            report.chunks_ingested += len(chunks)
+
     return report
+
