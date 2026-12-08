@@ -1,0 +1,170 @@
+version: "1.0"
+description: >-
+  Perimetre declaratif V1 du socle RAG Droit & Fiscalite (AuditSP).
+  Couvre les 5 blocs coeur DSP sans bruit (hors marches publics Partie II CCP),
+  complete a la demande par le connecteur MCP Legifrance (PISTE).
+
+codes:
+  - code_key: ccp
+    name: Code de la commande publique
+    legifrance_text_id: LEGITEXT000037701019
+    default_themes:
+      - concession_definition
+    sections:
+      - section_cid: LEGISCTA000037703278
+        label: "Partie legislative - Titre II : Contrats de concession (definitions & risque d'exploitation)"
+        themes:
+          - concession_definition
+          - equilibre_financier
+      - section_cid: LEGISCTA000037704795
+        label: "Partie legislative - Troisieme partie : Concessions (L. 3000-1 et s.)"
+        themes:
+          - passation
+          - duree
+          - biens
+          - rad_car
+          - avenant
+          - resiliation
+      - section_cid: LEGISCTA000037726807
+        label: "Partie reglementaire - Troisieme partie : Concessions (R. 3111-1 et s.)"
+        themes:
+          - passation
+          - duree
+          - biens
+          - rad_car
+          - avenant
+          - resiliation
+
+  - code_key: cgct
+    name: Code general des collectivites territoriales
+    legifrance_text_id: LEGITEXT000006070633
+    default_themes:
+      - passation
+    sections:
+      - section_cid: LEGISCTA000006164877
+        label: "Partie legislative - Chapitre Ier : Les delegations de service public (L. 1411-1 et s.)"
+        themes:
+          - passation
+          - duree
+          - rad_car
+          - avenant
+      - section_cid: LEGISCTA000006164902
+        label: "Partie reglementaire - Chapitre Ier : Les delegations de service public (R. 1411-1 et s.)"
+        themes:
+          - passation
+          - rad_car
+      - section_cid: LEGISCTA000006180987
+        label: "Partie legislative - SPIC : Dispositions generales (L. 2224-1, L. 2224-2 subventions)"
+        themes:
+          - subvention
+          - equilibre_financier
+
+  - code_key: code_travail
+    name: Code du travail
+    legifrance_text_id: LEGITEXT000006072050
+    default_themes:
+      - personnel_l1224_1
+    sections:
+      - section_cid: LEGISCTA000006177853
+        label: "Partie legislative - Chapitre IV : Transfert du contrat de travail (L. 1224-1 et s.)"
+        themes:
+          - personnel_l1224_1
+
+  - code_key: cg3p
+    name: Code general de la propriete des personnes publiques
+    legifrance_text_id: LEGITEXT000006070299
+    default_themes:
+      - domaine_public
+    sections:
+      - section_cid: LEGISCTA000006180829
+        label: "Partie legislative - Dispositions financieres : Redevances d'occupation (L. 2125-1 et s.)"
+        themes:
+          - domaine_public
+          - equilibre_financier
+
+bofip:
+  - bofip_id: BOI-TVA-BASE-10-10-10
+    title: "TVA - Base d'imposition - Subventions directement liees au prix vs subventions d'equilibre"
+    themes:
+      - subvention
+      - tva
+    notes: "Distinction cle entre complement de prix taxable (art. 266 CGI) et subvention forfaitaire hors champ."
+  - bofip_id: BOI-TVA-DED-20-10
+    title: "TVA - Droits a deduction - Coefficient de deduction et secteurs distincts d'activite"
+    themes:
+      - tva
+      - subvention
+    notes: "Impact des recettes hors champ TVA sur la recuperation de la TVA des investissements."
+  - bofip_id: BOI-BIC-AMT-20-40-50
+    title: "BIC - Amortissements - Biens mis en concession et amortissements de caducite"
+    themes:
+      - amortissement_provision
+      - biens
+    notes: "Regime fiscal des amortissements de caducite sur biens de retour remis gratuitement en fin de DSP."
+  - bofip_id: BOI-BIC-PROV-30-30-10
+    title: "BIC - Provisions - Provisions pour renouvellement des immobilisations en concession"
+    themes:
+      - amortissement_provision
+      - biens
+      - rad_car
+    notes: "Conditions de deductibilite fiscale des provisions de renouvellement."
+  - bofip_id: BOI-BIC-PDG-10-20-10-20
+    title: "BIC - Produits et stocks - Subventions d'equipement (art. 42 septies CGI)"
+    themes:
+      - subvention
+      - amortissement_provision
+    notes: "Etalement fiscal des subventions d'equipement finançant des immobilisations amortissables."
+
+jurisprudence:
+  - case_name: "CE Ass., Commune de Douai"
+    court: "Conseil d'Etat"
+    decision_date: 2012-12-21
+    case_number: "342788"
+    themes:
+      - biens
+      - resiliation
+      - amortissement_provision
+    principle_summary: >-
+      Les biens necessaires au fonctionnement du service public sont des biens de retour
+      appartenant ab initio a la personne publique ; leur valeur nette comptable non amortie
+      est indemnisee en cas de resiliation anticipee.
+  - case_name: "CE, Commune d'Olivet"
+    court: "Conseil d'Etat"
+    decision_date: 2009-04-08
+    case_number: "271737"
+    themes:
+      - duree
+      - equilibre_financier
+    principle_summary: >-
+      La duree d'une DSP doit correspondre a la duree normale d'amortissement des
+      investissements mis a la charge du delegataire.
+  - case_name: "CE Ass., Commune de Beziers (Beziers I)"
+    court: "Conseil d'Etat"
+    decision_date: 2009-12-28
+    case_number: "304802"
+    themes:
+      - resiliation
+      - equilibre_financier
+    principle_summary: >-
+      Exigence de loyaute des relations contractuelles et conditions dans lesquelles une
+      irregularite permet d'ecarter le contrat ou d'en prononcer la resolution.
+  - case_name: "CE, CCI de Nimes, Uzes, Bagnols, Ales et Le Vigan"
+    court: "Conseil d'Etat"
+    decision_date: 2011-05-04
+    case_number: "334280"
+    themes:
+      - resiliation
+      - equilibre_financier
+    principle_summary: >-
+      Encadrement contractuel de l'indemnite de resiliation pour motif d'interet general
+      (interdiction d'une indemnite manifestement disproportionnee au prejudice subi).
+  - case_name: "CE, Societe Alliance"
+    court: "Conseil d'Etat"
+    decision_date: 2019-10-21
+    case_number: "419996"
+    themes:
+      - avenant
+      - equilibre_financier
+    principle_summary: >-
+      Appreciation de la modification substantielle et du bouleversement de l'economie
+      d'un contrat de concession par voie d'avenant.
