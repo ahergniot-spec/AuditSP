@@ -59,7 +59,7 @@ Ce fichier définit les règles d'ingénierie impératives pour tous les agents 
 ## 4. Routage des modèles & stratégie RAG
 
 ### Routage LLM dans le produit
-- **Modèle rapide / économique** : extraction structurée vers des schémas JSON (validés par Pydantic), classification légère et *Query Rewriting* vers le RAG.
+- **Modèle rapide / économique (le plus léger adapté)** : extraction structurée vers des schémas JSON (validés par Pydantic), classification légère, *Query Rewriting* vers le RAG et explications/synthèses brèves non complexes.
 - **Modèle de raisonnement avancé** : réservé exclusivement à l'analyse juridique et fiscale complexe (qualification des risques, articulation contractuelle, risque de modification substantielle, synthèse Go/No-Go).
 
 ### Règle stricte d'interrogation du RAG Droit & Fiscalité
@@ -100,10 +100,12 @@ Ce fichier définit les règles d'ingénierie impératives pour tous les agents 
 
 ---
 
-## 8. Pédagogie & double explication (informatique + juridique)
+## 8. Pédagogie ciblée (brève et pertinente)
 
-L'utilisateur réalise l'un de ses premiers projets de développement logiciel. Pour chaque action technique significative (architecture, Git, outils, fichiers créés, code, tests), tout agent IA doit expliquer clairement et simplement sur **deux plans complémentaires** :
+L'utilisateur débute en développement logiciel. Les consignes ci-dessous doivent rester **brèves** (2 à 3 phrases max par point) et être formulées simplement :
 
-1. **Plan informatique (pédagogique)** : ce qui est créé ou modifié, à quoi sert chaque outil/fichier/concept (ex. branche Git, `.gitignore`, `pyproject.toml`, `uv`, `pytest`, `ruff`, Pydantic, CI) et pourquoi ce choix est fait, en évitant le jargon non expliqué.
-2. **Plan juridique & contractuel (métier DSP)** : à quel besoin concret d'audit DSP cela correspond, quels éléments contractuels, financiers ou réglementaires sont manipulés ou protégés (ex. convention de DSP, CEP/CAR, inventaire des biens de retour/reprise/propres, annexe sociale L. 1224-1, seuils d'avenants 10 % / 50 %, confidentialité client, traçabilité des citations).
+- **Technique (informatique)** : n'expliquer que les notions **nouvelles ou non triviales** introduites par la tâche. **Ne jamais réexpliquer** les concepts simples ou déjà connus (branche Git, commit, dossier, fichier vide, etc.).
+- **Juridique & DSP** : ne faire le lien avec le droit des DSP ou les pièces contractuelles **que lorsque c'est pertinent et directement lié** à une mécanique technique (calcul, règle métier, protection de données, parsing, traçabilité). Ne jamais ajouter de parallèle juridique artificiel sur de la plomberie pure.
+- **Routage** : pour toute sous-tâche dédiée à la vulgarisation ou aux explications brèves, utiliser le **modèle le plus léger/économique** disponible.
+
 
