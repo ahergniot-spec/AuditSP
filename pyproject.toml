@@ -5,7 +5,9 @@ description = "SaaS B2B d'audit juridique et fiscal de Delegations de Service Pu
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "httpx>=0.29.0",
     "pydantic>=2.10.0",
+    "pyyaml>=6.0.4",
 ]
 
 [dependency-groups]
